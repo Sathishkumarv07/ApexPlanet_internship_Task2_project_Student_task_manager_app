@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Primary Colors -->
+    <color name="primary">#4214CF</color>
+    <color name="primary_dark">#2D009D</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#EDE9FE</color>
+    <color name="on_primary_container">#2D009D</color>
+
+    <!-- Surfaces and Backgrounds -->
+    <color name="background">#F8F7FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F3F0FA</color>
+    <color name="surface_container_low">#F8F7FC</color>
+    <color name="surface_container">#ECE8F6</color>
+    <color name="surface_container_high">#E5E0F0</color>
+
+    <!-- Content / Typography -->
+    <color name="on_surface">#1C1A24</color>
+    <color name="on_surface_variant">#5E5A6E</color>
+    <color name="on_surface_subtle">#8E8A9E</color>
+    <color name="outline">#D5D0E2</color>
+    <color name="outline_variant">#EAE6F3</color>
+
+    <!-- Priority Colors -->
+    <color name="priority_high_fg">#B42318</color>
+    <color name="priority_high_bg">#FEECEB</color>
+    <color name="priority_medium_fg">#92400E</color>
+    <color name="priority_medium_bg">#FEF3C7</color>
+    <color name="priority_low_fg">#027A48</color>
+    <color name="priority_low_bg">#ECFDF3</color>
+
+    <!-- Category Colors -->
+    <color name="category_study">#4214CF</color>
+    <color name="category_assignment">#2563EB</color>
+    <color name="category_project">#7C3AED</color>
+    <color name="category_exam">#DC2626</color>
+    <color name="category_personal">#059669</color>
+    <color name="category_other">#4B5563</color>
+
+    <!-- Basic Utilities -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="card_stroke">#E5E0F0</color>
+</resources>

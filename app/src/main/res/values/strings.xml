@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Student Task Manager</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tasks">My Tasks</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_profile">Profile</string>
+</resources>

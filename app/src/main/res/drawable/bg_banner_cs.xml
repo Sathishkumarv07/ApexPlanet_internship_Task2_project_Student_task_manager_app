@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="70dp"
+    android:viewportWidth="300"
+    android:viewportHeight="100">
+    <!-- Computer Science Theme Gradient -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M0,0h300v100H0z" />
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M240,-20c25,0 45,20 45,45s-20,45 -45,45 -45,-20 -45,-45 20,-45 45,-45z"
+        android:fillAlpha="0.6" />
+    <!-- Code Brackets Icon { } -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M132,38c-3,0 -5,1 -5,4v6c0,2 -2,4 -4,4c2,0 4,2 4,4v6c0,3 2,4 5,4v-2c-1.5,0 -2,-0.8 -2,-2v-5c0,-1.5 -1,-2.5 -2.5,-3c1.5,-0.5 2.5,-1.5 2.5,-3v-5c0,-1.2 0.5,-2 2,-2v-2z"
+        android:fillAlpha="0.9" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M168,38c3,0 5,1 5,4v6c0,2 2,4 4,4c-2,0 -4,2 -4,4v6c0,3 -2,4 -5,4v-2c1.5,0 2,-0.8 2,-2v-5c0,-1.5 1,-2.5 2.5,-3c-1.5,-0.5 -2.5,-1.5 -2.5,-3v-5c0,-1.2 -0.5,-2 -2,-2v-2z"
+        android:fillAlpha="0.9" />
+</vector>

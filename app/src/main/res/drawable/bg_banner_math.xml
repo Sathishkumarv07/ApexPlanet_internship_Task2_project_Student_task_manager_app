@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="70dp"
+    android:viewportWidth="300"
+    android:viewportHeight="100">
+    <!-- Mathematics Theme Gradient -->
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M0,0h300v100H0z" />
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M230,-10c25,0 45,20 45,45s-20,45 -45,45 -45,-20 -45,-45 20,-45 45,-45z"
+        android:fillAlpha="0.6" />
+    <!-- Math Symbols: + x = -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M135,42h16v4h-16z M143,34v20h-4v-20z M135,54h16v4h-16z M165,42h16v4h-16z M165,50h16v4h-16z"
+        android:fillAlpha="0.9" />
+</vector>

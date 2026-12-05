@@ -65,7 +65,7 @@
             </androidx.cardview.widget.CardView>
         </LinearLayout>
 
-        <!-- Daily Progress Card -->
+        <!-- Daily Progress Card with Google Classroom Style Funky Banner -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardDailyProgress"
             android:layout_width="match_parent"
@@ -78,78 +78,91 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:orientation="vertical">
+
+                <!-- Google Classroom Style Funky Banner Header -->
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="88dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/bg_google_classroom_banner" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="vertical"
+                    android:padding="18dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Daily Progress"
+                                android:textColor="@color/on_surface"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvProgressFraction"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="2 of 3 today's tasks done"
+                                android:textColor="@color/on_surface_variant"
+                                android:textSize="13sp" />
+                        </LinearLayout>
 
                         <TextView
+                            android:id="@+id/tvProgressPercentage"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Daily Progress"
-                            android:textColor="@color/on_surface"
-                            android:textSize="17sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvProgressFraction"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="2 of 3 today's tasks done"
-                            android:textColor="@color/on_surface_variant"
-                            android:textSize="13sp" />
+                            android:fontFamily="sans-serif-black"
+                            android:text="67%"
+                            android:textColor="@color/primary"
+                            android:textSize="28sp" />
                     </LinearLayout>
 
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/progressDaily"
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:layout_marginTop="14dp"
+                        android:progress="67"
+                        app:indicatorColor="@color/primary"
+                        app:trackColor="@color/surface_container"
+                        app:trackCornerRadius="4dp" />
+
                     <TextView
-                        android:id="@+id/tvProgressPercentage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Small, steady sessions beat last-minute cramming. Keep going!"
+                        android:textColor="@color/on_surface_subtle"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnViewAnalytics"
+                        style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
-                        android:text="67%"
+                        android:layout_marginTop="6dp"
+                        android:paddingHorizontal="0dp"
+                        android:text="View Analytics →"
                         android:textColor="@color/primary"
-                        android:textSize="28sp" />
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
-
-                <com.google.android.material.progressindicator.LinearProgressIndicator
-                    android:id="@+id/progressDaily"
-                    android:layout_width="match_parent"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="14dp"
-                    android:progress="67"
-                    app:indicatorColor="@color/primary"
-                    app:trackColor="@color/surface_container"
-                    app:trackCornerRadius="4dp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="Small, steady sessions beat last-minute cramming. Keep going!"
-                    android:textColor="@color/on_surface_subtle"
-                    android:textSize="12sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnViewAnalytics"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:paddingHorizontal="0dp"
-                    android:text="View Analytics →"
-                    android:textColor="@color/primary"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 

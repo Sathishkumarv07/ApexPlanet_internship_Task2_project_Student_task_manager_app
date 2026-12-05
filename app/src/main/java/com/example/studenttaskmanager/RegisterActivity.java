@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.studenttaskmanager.databinding.ActivityRegisterBinding;
 import com.example.studenttaskmanager.util.UserManager;
@@ -19,9 +20,11 @@ public class RegisterActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        userManager = new UserManager(this);
+        AppCompatDelegate.setDefaultNightMode(userManager.isDarkMode() ?
+                AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
 
-        userManager = new UserManager(this);
         if (userManager.isLoggedIn()) {
             startActivity(new Intent(RegisterActivity.this, MainActivity.class));
             finish();
@@ -44,17 +47,16 @@ public class RegisterActivity extends AppCompatActivity {
             String email = binding.etEmail.getText() != null ? binding.etEmail.getText().toString().trim() : "";
             String majorYear = binding.etMajor.getText() != null ? binding.etMajor.getText().toString().trim() : "";
 
-            if (fullName.isEmpty()) {
-                binding.tilFullName.setError("Please enter your name");
-                return;
-            }
-            binding.tilFullName.setError(null);
-
             if (email.isEmpty()) {
                 binding.tilEmail.setError("Please enter your student email");
                 return;
             }
             binding.tilEmail.setError(null);
+
+            if (fullName.isEmpty()) {
+                fullName = LoginActivity.getNameFromEmail(email);
+            }
+            binding.tilFullName.setError(null);
 
             if (majorYear.isEmpty()) {
                 majorYear = "B.S. Computer Science · Junior";
@@ -63,9 +65,17 @@ public class RegisterActivity extends AppCompatActivity {
             completeRegistration(fullName, email, majorYear);
         });
 
-        binding.btnGoogleSignUp.setOnClickListener(v ->
-            completeRegistration("Maya Lin", "maya.lin@university.edu", "B.S. Computer Science · Junior")
-        );
+        binding.btnGoogleSignUp.setOnClickListener(v -> {
+            String email = binding.etEmail.getText() != null ? binding.etEmail.getText().toString().trim() : "";
+            if (email.isEmpty()) {
+                email = "student.google@university.edu";
+            }
+            String fullName = binding.etFullName.getText() != null ? binding.etFullName.getText().toString().trim() : "";
+            if (fullName.isEmpty()) {
+                fullName = LoginActivity.getNameFromEmail(email);
+            }
+            completeRegistration(fullName, email, binding.etMajor.getText() != null ? binding.etMajor.getText().toString().trim() : "B.S. Computer Science · Junior");
+        });
 
         binding.tvSignInLink.setOnClickListener(v -> {
             startActivity(new Intent(RegisterActivity.this, LoginActivity.class));

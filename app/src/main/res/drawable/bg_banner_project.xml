@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="70dp"
+    android:viewportWidth="300"
+    android:viewportHeight="100">
+    <!-- Violet Project Theme Gradient -->
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M0,0h300v100H0z" />
+    <path
+        android:fillColor="#4214CF"
+        android:pathData="M240,-10c25,0 45,20 45,45s-20,45 -45,45 -45,-20 -45,-45 20,-45 45,-45z"
+        android:fillAlpha="0.6" />
+    <path
+        android:fillColor="#C4B5FD"
+        android:pathData="M40,70c12,0 24,12 24,24s-12,24 -24,24 -24,-12 -24,-24 12,-24 24,-24z"
+        android:fillAlpha="0.4" />
+    <!-- Folder / Star Sparkle Icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M135,40h30v20h-30z"
+        android:fillAlpha="0.85" />
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M145,48l3,6l6,3l-6,3l-3,6l-3,-6l-6,-3l6,-3z" />
+</vector>

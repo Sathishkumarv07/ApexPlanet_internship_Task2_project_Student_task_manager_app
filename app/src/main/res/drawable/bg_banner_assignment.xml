@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="70dp"
+    android:viewportWidth="300"
+    android:viewportHeight="100">
+    <!-- Blue Assignment Theme Gradient -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M0,0h300v100H0z" />
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M220,-30c25,0 45,20 45,45s-20,45 -45,45 -45,-20 -45,-45 20,-45 45,-45z"
+        android:fillAlpha="0.6" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M50,60c12,0 24,12 24,24s-12,24 -24,24 -24,-12 -24,-24 12,-24 24,-24z"
+        android:fillAlpha="0.4" />
+    <!-- Document Icon Outline -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M135,35h30v30h-30z"
+        android:fillAlpha="0.85" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M140,41h10v2h-10z M140,47h20v2h-20z M140,53h14v2h-14z" />
+</vector>

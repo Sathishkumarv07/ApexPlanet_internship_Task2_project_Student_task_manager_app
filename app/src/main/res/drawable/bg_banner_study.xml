@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="70dp"
+    android:viewportWidth="300"
+    android:viewportHeight="100">
+    <!-- Purple Study Theme Gradient -->
+    <path
+        android:fillColor="#4214CF"
+        android:pathData="M0,0h300v100H0z" />
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M230,-20c25,0 45,20 45,45s-20,45 -45,45 -45,-20 -45,-45 20,-45 45,-45z"
+        android:fillAlpha="0.6" />
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M40,65c12,0 24,12 24,24s-12,24 -24,24 -24,-12 -24,-24 12,-24 24,-24z"
+        android:fillAlpha="0.4" />
+    <!-- Open Book Icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M130,38c7,-2 14,-3 20,-3s13,1 20,3v22c-7,-2 -14,-3 -20,-3s-13,1 -20,3V38Z"
+        android:fillAlpha="0.9" />
+</vector>

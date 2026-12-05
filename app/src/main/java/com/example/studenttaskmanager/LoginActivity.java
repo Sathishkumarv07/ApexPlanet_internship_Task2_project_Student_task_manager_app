@@ -4,9 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.studenttaskmanager.databinding.ActivityLoginBinding;
 import com.example.studenttaskmanager.util.UserManager;
+
+import java.util.Locale;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -15,9 +18,11 @@ public class LoginActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        userManager = new UserManager(this);
+        AppCompatDelegate.setDefaultNightMode(userManager.isDarkMode() ?
+                AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
 
-        userManager = new UserManager(this);
         if (userManager.isLoggedIn()) {
             startActivity(new Intent(LoginActivity.this, MainActivity.class));
             finish();
@@ -45,12 +50,18 @@ public class LoginActivity extends AppCompatActivity {
             }
             binding.tilPassword.setError(null);
 
-            completeLogin(email, "Maya Lin");
+            String derivedName = getNameFromEmail(email);
+            completeLogin(email, derivedName);
         });
 
-        binding.btnGoogleLogin.setOnClickListener(v ->
-            completeLogin("maya.lin@university.edu", "Maya Lin")
-        );
+        binding.btnGoogleLogin.setOnClickListener(v -> {
+            String email = binding.etEmail.getText() != null ? binding.etEmail.getText().toString().trim() : "";
+            if (email.isEmpty()) {
+                email = "student.google@university.edu";
+            }
+            String derivedName = getNameFromEmail(email);
+            completeLogin(email, derivedName);
+        });
 
         binding.btnGuestDemo.setOnClickListener(v ->
             completeLogin("guest.student@university.edu", "Guest Student")
@@ -60,6 +71,23 @@ public class LoginActivity extends AppCompatActivity {
             startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
             finish();
         });
+    }
+
+    public static String getNameFromEmail(String email) {
+        if (email == null || !email.contains("@")) return "Student User";
+        String prefix = email.split("@")[0];
+        String[] parts = prefix.split("[._]");
+        StringBuilder sb = new StringBuilder();
+        for (String part : parts) {
+            if (!part.isEmpty()) {
+                if (sb.length() > 0) sb.append(" ");
+                sb.append(Character.toUpperCase(part.charAt(0)));
+                if (part.length() > 1) {
+                    sb.append(part.substring(1).toLowerCase(Locale.getDefault()));
+                }
+            }
+        }
+        return sb.length() > 0 ? sb.toString() : "Student User";
     }
 
     private void completeLogin(String email, String name) {

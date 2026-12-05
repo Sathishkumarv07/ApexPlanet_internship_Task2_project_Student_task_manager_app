@@ -60,6 +60,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     }
 
     class TaskViewHolder extends RecyclerView.ViewHolder {
+        private final ImageView ivTaskBanner;
         private final CheckBox cbComplete;
         private final TextView tvTaskTitle;
         private final ImageView ivCategoryIcon;
@@ -72,6 +73,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         public TaskViewHolder(@NonNull View itemView) {
             super(itemView);
+            ivTaskBanner = itemView.findViewById(R.id.ivTaskBanner);
             cbComplete = itemView.findViewById(R.id.cbComplete);
             tvTaskTitle = itemView.findViewById(R.id.tvTaskTitle);
             ivCategoryIcon = itemView.findViewById(R.id.ivCategoryIcon);
@@ -104,29 +106,47 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
                 }
             });
 
-            // Category configuration
+            // Category & Subject configuration & Google Classroom Style Subject Banners
             String category = task.getCategory();
+            String subject = task.getSubject() != null ? task.getSubject().toUpperCase() : "";
             tvCategoryLabel.setText(category);
             int catIcon = R.drawable.ic_assignment;
             int catColor = ContextCompat.getColor(context, R.color.category_assignment);
-            if ("Study".equalsIgnoreCase(category)) {
+            int bannerRes;
+
+            if (subject.contains("CS") || subject.contains("CODE") || subject.contains("ALG") || subject.contains("SE")) {
+                bannerRes = R.drawable.bg_banner_cs;
+            } else if (subject.contains("MATH") || subject.contains("CALC") || subject.contains("STAT")) {
+                bannerRes = R.drawable.bg_banner_math;
+            } else if (subject.contains("PHYS") || subject.contains("CHEM") || subject.contains("BIO") || subject.contains("SCI")) {
+                bannerRes = R.drawable.bg_banner_science;
+            } else if ("Study".equalsIgnoreCase(category)) {
                 catIcon = R.drawable.ic_study;
                 catColor = ContextCompat.getColor(context, R.color.category_study);
+                bannerRes = R.drawable.bg_banner_study;
+            } else if ("Assignment".equalsIgnoreCase(category)) {
+                catIcon = R.drawable.ic_assignment;
+                catColor = ContextCompat.getColor(context, R.color.category_assignment);
+                bannerRes = R.drawable.bg_banner_assignment;
             } else if ("Project".equalsIgnoreCase(category)) {
                 catIcon = R.drawable.ic_project;
                 catColor = ContextCompat.getColor(context, R.color.category_project);
+                bannerRes = R.drawable.bg_banner_project;
             } else if ("Exam".equalsIgnoreCase(category)) {
                 catIcon = R.drawable.ic_exam;
                 catColor = ContextCompat.getColor(context, R.color.category_exam);
+                bannerRes = R.drawable.bg_banner_exam;
             } else if ("Personal".equalsIgnoreCase(category)) {
                 catIcon = R.drawable.ic_personal;
                 catColor = ContextCompat.getColor(context, R.color.category_personal);
-            } else if ("Other".equalsIgnoreCase(category)) {
-                catIcon = R.drawable.ic_other;
-                catColor = ContextCompat.getColor(context, R.color.category_other);
+                bannerRes = R.drawable.bg_google_classroom_banner;
+            } else {
+                bannerRes = R.drawable.bg_google_classroom_banner;
             }
+
             ivCategoryIcon.setImageResource(catIcon);
             ivCategoryIcon.setColorFilter(catColor);
+            ivTaskBanner.setImageResource(bannerRes);
 
             // Due Date & Time
             String dueInfo = task.getDueDate();
@@ -150,8 +170,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             }
 
             // Subject Badge
-            String subject = task.getSubject();
-            if (subject != null && !subject.trim().isEmpty()) {
+            if (!subject.isEmpty() && !"GENERAL".equals(subject)) {
                 tvSubjectBadge.setText(subject);
                 tvSubjectBadge.setVisibility(View.VISIBLE);
             } else {

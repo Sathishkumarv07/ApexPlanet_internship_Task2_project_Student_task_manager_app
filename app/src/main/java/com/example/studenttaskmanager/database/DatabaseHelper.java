@@ -7,6 +7,8 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import com.example.studenttaskmanager.model.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -89,7 +91,24 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         long id = db.insert(TABLE_TASKS, null, cv);
         task.setId(id);
+        syncTaskToFirestore(task);
         return id;
+    }
+
+    private void syncTaskToFirestore(Task task) {
+        try {
+            FirebaseFirestore.getInstance().collection("tasks")
+                    .document(String.valueOf(task.getId()))
+                    .set(task);
+        } catch (Exception ignored) {}
+    }
+
+    private void deleteFromFirestore(long id) {
+        try {
+            FirebaseFirestore.getInstance().collection("tasks")
+                    .document(String.valueOf(id))
+                    .delete();
+        } catch (Exception ignored) {}
     }
 
     // Update Task
@@ -106,7 +125,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cv.put(COLUMN_REMINDER, task.getReminder());
         cv.put(COLUMN_IS_COMPLETED, task.isCompleted() ? 1 : 0);
 
-        return db.update(TABLE_TASKS, cv, COLUMN_ID + " = ?", new String[]{String.valueOf(task.getId())});
+        int rows = db.update(TABLE_TASKS, cv, COLUMN_ID + " = ?", new String[]{String.valueOf(task.getId())});
+        syncTaskToFirestore(task);
+        return rows;
     }
 
     // Toggle Task Completed
@@ -115,12 +136,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         ContentValues cv = new ContentValues();
         cv.put(COLUMN_IS_COMPLETED, isCompleted ? 1 : 0);
         db.update(TABLE_TASKS, cv, COLUMN_ID + " = ?", new String[]{String.valueOf(taskId)});
+        Task updatedTask = getTask(taskId);
+        if (updatedTask != null) {
+            syncTaskToFirestore(updatedTask);
+        }
     }
 
     // Delete Task
     public int deleteTask(long id) {
         SQLiteDatabase db = this.getWritableDatabase();
-        return db.delete(TABLE_TASKS, COLUMN_ID + " = ?", new String[]{String.valueOf(id)});
+        int rows = db.delete(TABLE_TASKS, COLUMN_ID + " = ?", new String[]{String.valueOf(id)});
+        deleteFromFirestore(id);
+        return rows;
     }
 
     // Get Single Task
@@ -378,5 +405,34 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "None",
                 false
         ));
+    }
+
+    public void fetchTasksFromFirestore() {
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        db.collection("tasks")
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    for (DocumentSnapshot document : queryDocumentSnapshots.getDocuments()) {
+                        String title = document.getString("title");
+                        String subject = document.getString("subject");
+                        String description = document.getString("description");
+                        String category = document.getString("category");
+                        String priority = document.getString("priority");
+                        String dueDate = document.getString("dueDate");
+                        Boolean completed = document.getBoolean("completed");
+
+                        android.util.Log.d("FIREBASE_TASK", "Title: " + title);
+                        android.util.Log.d("FIREBASE_TASK", "Subject: " + subject);
+                        android.util.Log.d("FIREBASE_TASK", "Description: " + description);
+                        android.util.Log.d("FIREBASE_TASK", "Category: " + category);
+                        android.util.Log.d("FIREBASE_TASK", "Priority: " + priority);
+                        android.util.Log.d("FIREBASE_TASK", "Due Date: " + dueDate);
+                        android.util.Log.d("FIREBASE_TASK", "Completed: " + completed);
+                    }
+                })
+                .addOnFailureListener(e ->
+                        android.util.Log.e("FIREBASE_TASK", "Error fetching tasks", e)
+                );
     }
 }

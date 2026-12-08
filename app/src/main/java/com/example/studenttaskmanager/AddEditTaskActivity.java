@@ -26,6 +26,7 @@ public class AddEditTaskActivity extends AppCompatActivity {
     private String selectedDate;
     private String selectedTime = "05:00 PM";
     private String selectedCategory = "Assignment";
+    private String selectedPriority = "Medium";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +44,7 @@ public class AddEditTaskActivity extends AppCompatActivity {
         setupReminderSpinner();
         setupDateTimePickers();
         setupCategoryChips();
+        setupPriorityChips();
 
         // Check if editing existing task
         long taskId = getIntent().getLongExtra("EXTRA_TASK_ID", -1);
@@ -135,6 +137,16 @@ public class AddEditTaskActivity extends AppCompatActivity {
         });
     }
 
+    private void setupPriorityChips() {
+        binding.chipGroupPriority.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty()) return;
+            int id = checkedIds.get(0);
+            if (id == R.id.chipPriorityLow) selectedPriority = "Low";
+            else if (id == R.id.chipPriorityMedium) selectedPriority = "Medium";
+            else if (id == R.id.chipPriorityHigh) selectedPriority = "High";
+        });
+    }
+
     private void populateTaskData(Task task) {
         binding.tvHeaderTitle.setText("Edit Task");
         binding.etTitle.setText(task.getTitle());
@@ -157,6 +169,12 @@ public class AddEditTaskActivity extends AppCompatActivity {
         else if ("Exam".equalsIgnoreCase(selectedCategory)) binding.chipExam.setChecked(true);
         else if ("Personal".equalsIgnoreCase(selectedCategory)) binding.chipPersonal.setChecked(true);
         else if ("Other".equalsIgnoreCase(selectedCategory)) binding.chipOther.setChecked(true);
+
+        // Set Priority Chip
+        selectedPriority = task.getPriority();
+        if ("Low".equalsIgnoreCase(selectedPriority)) binding.chipPriorityLow.setChecked(true);
+        else if ("Medium".equalsIgnoreCase(selectedPriority)) binding.chipPriorityMedium.setChecked(true);
+        else if ("High".equalsIgnoreCase(selectedPriority)) binding.chipPriorityHigh.setChecked(true);
     }
 
     private void saveTask() {
@@ -172,7 +190,7 @@ public class AddEditTaskActivity extends AppCompatActivity {
             editingTask.setDescription(description);
             editingTask.setCategory(selectedCategory);
             editingTask.setSubject(subject);
-            editingTask.setPriority("Medium");
+            editingTask.setPriority(selectedPriority);
             editingTask.setDueDate(selectedDate);
             editingTask.setDueTime(selectedTime);
             editingTask.setReminder(reminder);
@@ -180,7 +198,7 @@ public class AddEditTaskActivity extends AppCompatActivity {
             taskToSave = editingTask;
             Toast.makeText(this, "Task updated successfully", Toast.LENGTH_SHORT).show();
         } else {
-            taskToSave = new Task(title, description, selectedCategory, subject, "Medium",
+            taskToSave = new Task(title, description, selectedCategory, subject, selectedPriority,
                     selectedDate, selectedTime, reminder, false);
             dbHelper.insertTask(taskToSave);
             Toast.makeText(this, "Task created successfully", Toast.LENGTH_SHORT).show();

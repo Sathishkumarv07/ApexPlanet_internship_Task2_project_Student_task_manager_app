@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "748441727877",
+    "project_id": "student-task-manager-12763",
+    "storage_bucket": "student-task-manager-12763.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:748441727877:android:f6658ec1a7935524954aec",
+        "android_client_info": {
+          "package_name": "com.example.studenttaskmanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJFE87UMo_VCyoVN94f9hMO6JDvUzK4Ts"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -78,8 +78,9 @@ public class AddEditTaskActivity extends AppCompatActivity {
 
     private void setupReminderSpinner() {
         String[] reminders = {
-                "30 mins before",
+                "At time of deadline",
                 "15 mins before",
+                "30 mins before",
                 "1 hour before",
                 "1 day before",
                 "None"

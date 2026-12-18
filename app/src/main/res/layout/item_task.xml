@@ -104,12 +104,27 @@
                     android:gravity="end"
                     android:orientation="vertical">
 
+                    <!-- Status Badge (Pending / Completed) -->
+                    <TextView
+                        android:id="@+id/tvStatusBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_priority_medium"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="3dp"
+                        android:text="Pending"
+                        android:textColor="@color/priority_medium_fg"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
                     <!-- Priority Badge -->
                     <TextView
                         android:id="@+id/tvPriorityBadge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
+                        android:layout_marginTop="4dp"
                         android:background="@drawable/bg_priority_high"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"

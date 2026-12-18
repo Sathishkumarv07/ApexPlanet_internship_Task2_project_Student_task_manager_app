@@ -66,6 +66,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         private final ImageView ivCategoryIcon;
         private final TextView tvCategoryLabel;
         private final TextView tvDueDateLabel;
+        private final TextView tvStatusBadge;
         private final TextView tvPriorityBadge;
         private final TextView tvSubjectBadge;
         private final ImageView btnEditTask;
@@ -79,6 +80,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             ivCategoryIcon = itemView.findViewById(R.id.ivCategoryIcon);
             tvCategoryLabel = itemView.findViewById(R.id.tvCategoryLabel);
             tvDueDateLabel = itemView.findViewById(R.id.tvDueDateLabel);
+            tvStatusBadge = itemView.findViewById(R.id.tvStatusBadge);
             tvPriorityBadge = itemView.findViewById(R.id.tvPriorityBadge);
             tvSubjectBadge = itemView.findViewById(R.id.tvSubjectBadge);
             btnEditTask = itemView.findViewById(R.id.btnEditTask);
@@ -88,13 +90,19 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         public void bind(Task task) {
             tvTaskTitle.setText(task.getTitle());
 
-            // Strikethrough style for completed tasks
+            // Strikethrough style & Status Badge for tasks
             if (task.isCompleted()) {
                 tvTaskTitle.setPaintFlags(tvTaskTitle.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
                 tvTaskTitle.setTextColor(ContextCompat.getColor(context, R.color.on_surface_subtle));
+                tvStatusBadge.setText("Completed");
+                tvStatusBadge.setBackgroundResource(R.drawable.bg_priority_low);
+                tvStatusBadge.setTextColor(ContextCompat.getColor(context, R.color.priority_low_fg));
             } else {
                 tvTaskTitle.setPaintFlags(tvTaskTitle.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
                 tvTaskTitle.setTextColor(ContextCompat.getColor(context, R.color.on_surface));
+                tvStatusBadge.setText("Pending");
+                tvStatusBadge.setBackgroundResource(R.drawable.bg_priority_medium);
+                tvStatusBadge.setTextColor(ContextCompat.getColor(context, R.color.priority_medium_fg));
             }
 
             // Temporarily detach listener to avoid trigger during binding

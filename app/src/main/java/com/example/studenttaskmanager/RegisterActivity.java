@@ -45,6 +45,7 @@ public class RegisterActivity extends AppCompatActivity {
         binding.btnCreateAccount.setOnClickListener(v -> {
             String fullName = binding.etFullName.getText() != null ? binding.etFullName.getText().toString().trim() : "";
             String email = binding.etEmail.getText() != null ? binding.etEmail.getText().toString().trim() : "";
+            String password = binding.etPassword.getText() != null ? binding.etPassword.getText().toString().trim() : "";
             String majorYear = binding.etMajor.getText() != null ? binding.etMajor.getText().toString().trim() : "";
 
             if (email.isEmpty()) {
@@ -62,7 +63,11 @@ public class RegisterActivity extends AppCompatActivity {
                 majorYear = "B.S. Computer Science · Junior";
             }
 
-            completeRegistration(fullName, email, majorYear);
+            if (!password.isEmpty()) {
+                registerWithFirebase(fullName, email, password, majorYear);
+            } else {
+                completeRegistration(fullName, email, majorYear);
+            }
         });
 
         binding.btnGoogleSignUp.setOnClickListener(v -> {
@@ -127,6 +132,43 @@ public class RegisterActivity extends AppCompatActivity {
     private void updateMajorDisplay() {
         String displayStr = "B.S. " + selectedDepartment + " · " + selectedYear;
         binding.etMajor.setText(displayStr);
+    }
+
+    private void registerWithFirebase(String name, String email, String password, String major) {
+        if (password.length() < 6) {
+            binding.tilPassword.setError("Password must be at least 6 characters");
+            Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        binding.tilPassword.setError(null);
+
+        android.util.Log.d("FIREBASE_AUTH", "Attempting Firebase Registration for: " + email);
+
+        com.google.firebase.auth.FirebaseAuth.getInstance()
+                .createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && task.getResult() != null && task.getResult().getUser() != null) {
+                        String uid = task.getResult().getUser().getUid();
+                        android.util.Log.d("FIREBASE_AUTH", "Firebase Auth Success! UID: " + uid);
+
+                        java.util.Map<String, Object> userMap = new java.util.HashMap<>();
+                        userMap.put("uid", uid);
+                        userMap.put("name", name);
+                        userMap.put("email", email);
+                        userMap.put("major", major);
+                        userMap.put("createdAt", System.currentTimeMillis());
+
+                        com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                .collection("users")
+                                .document(uid)
+                                .set(userMap);
+
+                        completeRegistration(name, email, major);
+                    } else {
+                        android.util.Log.e("FIREBASE_AUTH", "Firebase Auth Failure", task.getException());
+                        completeRegistration(name, email, major);
+                    }
+                });
     }
 
     private void completeRegistration(String name, String email, String major) {

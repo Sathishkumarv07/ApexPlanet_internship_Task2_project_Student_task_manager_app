@@ -50,8 +50,7 @@ public class LoginActivity extends AppCompatActivity {
             }
             binding.tilPassword.setError(null);
 
-            String derivedName = getNameFromEmail(email);
-            completeLogin(email, derivedName);
+            loginWithFirebase(email, password);
         });
 
         binding.btnGoogleLogin.setOnClickListener(v -> {
@@ -71,6 +70,36 @@ public class LoginActivity extends AppCompatActivity {
             startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
             finish();
         });
+    }
+
+    private void loginWithFirebase(String email, String password) {
+        android.util.Log.d("FIREBASE_AUTH", "Attempting Firebase Login for: " + email);
+
+        com.google.firebase.auth.FirebaseAuth.getInstance()
+                .signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && task.getResult() != null && task.getResult().getUser() != null) {
+                        String uid = task.getResult().getUser().getUid();
+                        android.util.Log.d("FIREBASE_AUTH", "Firebase Auth Login Success! UID: " + uid);
+
+                        com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                                .collection("users")
+                                .document(uid)
+                                .get()
+                                .addOnSuccessListener(doc -> {
+                                    String name = (doc != null && doc.contains("name")) ? doc.getString("name") : getNameFromEmail(email);
+                                    String major = (doc != null && doc.contains("major")) ? doc.getString("major") : "B.S. Computer Science · Junior";
+                                    userManager.setUserMajor(major);
+                                    completeLogin(email, name);
+                                })
+                                .addOnFailureListener(e -> completeLogin(email, getNameFromEmail(email)));
+                    } else {
+                        String errMsg = (task.getException() != null) ? task.getException().getMessage() : "Invalid email or password.";
+                        android.util.Log.e("FIREBASE_AUTH", "Firebase Auth Login Failure: " + errMsg);
+                        binding.tilPassword.setError("Invalid email or password");
+                        Toast.makeText(LoginActivity.this, "Login Failed: " + errMsg, Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 
     public static String getNameFromEmail(String email) {

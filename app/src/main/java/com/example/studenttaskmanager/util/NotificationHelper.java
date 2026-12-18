@@ -22,9 +22,16 @@ public class NotificationHelper {
             return;
         }
 
+        long now = System.currentTimeMillis();
         long triggerAtMillis = calculateReminderTimeMillis(task.getDueDate(), task.getDueTime(), task.getReminder());
-        if (triggerAtMillis <= System.currentTimeMillis()) {
-            return; // Don't schedule past reminders
+
+        if (triggerAtMillis <= now) {
+            long dueMillis = parseDueTimeMillis(task.getDueDate(), task.getDueTime());
+            if (dueMillis > now || isTodayDate(task.getDueDate())) {
+                triggerAtMillis = now + 5000; // Schedule 5-sec alarm for nearby due tasks
+            } else {
+                return; // Don't schedule past tasks
+            }
         }
 
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
@@ -98,5 +105,24 @@ public class NotificationHelper {
         } catch (Exception e) {
             return -1;
         }
+    }
+
+    private static long parseDueTimeMillis(String dueDate, String dueTime) {
+        if (dueDate == null || dueDate.isEmpty()) return -1;
+        try {
+            String dateTimeStr = dueDate + " " + (dueTime != null && !dueTime.isEmpty() ? dueTime : "05:00 PM");
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd hh:mm a", Locale.getDefault());
+            Date due = sdf.parse(dateTimeStr);
+            return due != null ? due.getTime() : -1;
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
+    private static boolean isTodayDate(String dueDateStr) {
+        if (dueDateStr == null || dueDateStr.isEmpty()) return false;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        String today = sdf.format(new Date());
+        return today.equalsIgnoreCase(dueDateStr);
     }
 }

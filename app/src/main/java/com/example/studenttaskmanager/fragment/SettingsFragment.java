@@ -98,6 +98,9 @@ public class SettingsFragment extends Fragment {
         binding.btnResetData.setOnClickListener(v -> showResetConfirmationDialog());
 
         binding.btnSignOut.setOnClickListener(v -> {
+            try {
+                com.google.firebase.auth.FirebaseAuth.getInstance().signOut();
+            } catch (Exception ignored) {}
             userManager.logout();
             Toast.makeText(requireContext(), "Signed out successfully", Toast.LENGTH_SHORT).show();
             startActivity(new Intent(requireContext(), LoginActivity.class));

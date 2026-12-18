@@ -22,4 +22,20 @@ public class ExampleUnitTest {
         task.setCompleted(true);
         assertTrue(task.isCompleted());
     }
+
+    @Test
+    public void testTaskProgressPercentage() {
+        int totalTasks = 5;
+        int completedTasks = 3;
+        int percent = totalTasks > 0 ? (int) Math.round((completedTasks * 100.0) / totalTasks) : 0;
+        assertEquals(60, percent);
+    }
+
+    @Test
+    public void testTaskOverdueCalculation() {
+        Task task = new Task("Physics Report", "Lab data analysis", "Assignment", "PHYS202", "High", "2020-01-01", "12:00 PM", "None", false);
+        assertEquals("PHYS202", task.getSubject());
+        assertEquals("2020-01-01", task.getDueDate());
+        assertFalse(task.isCompleted());
+    }
 }

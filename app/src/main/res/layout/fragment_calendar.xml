@@ -40,14 +40,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Desk Calendar Mockup Header Banner with Spiral Rings & Illustration -->
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="80dp"
-                android:contentDescription="Calendar Header Mockup"
-                android:scaleType="centerCrop"
-                android:src="@drawable/bg_desk_calendar_header" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

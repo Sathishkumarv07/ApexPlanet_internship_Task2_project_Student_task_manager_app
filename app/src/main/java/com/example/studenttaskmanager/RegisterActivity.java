@@ -66,7 +66,7 @@ public class RegisterActivity extends AppCompatActivity {
             if (!password.isEmpty()) {
                 registerWithFirebase(fullName, email, password, majorYear);
             } else {
-                completeRegistration(fullName, email, majorYear);
+                completeRegistration(fullName, email, "", majorYear);
             }
         });
 
@@ -79,7 +79,7 @@ public class RegisterActivity extends AppCompatActivity {
             if (fullName.isEmpty()) {
                 fullName = LoginActivity.getNameFromEmail(email);
             }
-            completeRegistration(fullName, email, binding.etMajor.getText() != null ? binding.etMajor.getText().toString().trim() : "B.S. Computer Science · Junior");
+            completeRegistration(fullName, email, "", binding.etMajor.getText() != null ? binding.etMajor.getText().toString().trim() : "B.S. Computer Science · Junior");
         });
 
         binding.tvSignInLink.setOnClickListener(v -> {
@@ -163,18 +163,21 @@ public class RegisterActivity extends AppCompatActivity {
                                 .document(uid)
                                 .set(userMap);
 
-                        completeRegistration(name, email, major);
+                        completeRegistration(name, email, password, major);
                     } else {
                         android.util.Log.e("FIREBASE_AUTH", "Firebase Auth Failure", task.getException());
-                        completeRegistration(name, email, major);
+                        completeRegistration(name, email, password, major);
                     }
                 });
     }
 
-    private void completeRegistration(String name, String email, String major) {
+    private void completeRegistration(String name, String email, String password, String major) {
         userManager.setLoggedIn(true);
         userManager.setUserName(name);
         userManager.setUserEmail(email);
+        if (password != null && !password.isEmpty()) {
+            userManager.setUserPassword(password);
+        }
         userManager.setUserMajor(major);
 
         Toast.makeText(this, "Account created! Welcome, " + name + "!", Toast.LENGTH_SHORT).show();

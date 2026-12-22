@@ -8,6 +8,7 @@ public class UserManager {
     private static final String KEY_IS_LOGGED_IN = "is_logged_in";
     private static final String KEY_USER_NAME = "user_name";
     private static final String KEY_USER_EMAIL = "user_email";
+    private static final String KEY_USER_PASSWORD = "user_password";
     private static final String KEY_USER_MAJOR = "user_major";
     private static final String KEY_DARK_MODE = "dark_mode";
     private static final String KEY_NOTIFICATIONS = "notifications";
@@ -30,7 +31,7 @@ public class UserManager {
     }
 
     public String getUserName() {
-        return prefs.getString(KEY_USER_NAME, "Maya Lin");
+        return prefs.getString(KEY_USER_NAME, "Student");
     }
 
     public void setUserName(String name) {
@@ -38,11 +39,19 @@ public class UserManager {
     }
 
     public String getUserEmail() {
-        return prefs.getString(KEY_USER_EMAIL, "maya.lin@university.edu");
+        return prefs.getString(KEY_USER_EMAIL, "Student.lin@university.edu");
     }
 
     public void setUserEmail(String email) {
         prefs.edit().putString(KEY_USER_EMAIL, email).apply();
+    }
+
+    public String getUserPassword() {
+        return prefs.getString(KEY_USER_PASSWORD, null);
+    }
+
+    public void setUserPassword(String password) {
+        prefs.edit().putString(KEY_USER_PASSWORD, password).apply();
     }
 
     public String getUserMajor() {
